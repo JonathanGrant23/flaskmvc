@@ -1,0 +1,34 @@
+{% extends "authenticated-base.html" %}
+
+{% block subpage_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">My Todos</h4>
+    <span class="badge bg-primary rounded-pill">{{ todos | length }} item{{ 's' if todos | length != 1 }}</span>
+</div>
+
+{% if todos %}
+    <div class="row g-3">
+        {% for todo in todos %}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="card-title {{ 'text-decoration-line-through text-muted' if todo.completed }}">
+                        {{ todo.title }}
+                    </h6>
+                    {% if todo.completed %}
+                        <span class="badge bg-success">Done</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <span class="material-icons" style="font-size: 4rem; color: #adb5bd;">checklist</span>
+        <p class="text-muted mt-3">You have no todos yet.</p>
+    </div>
+{% endif %}
+{% endblock %}
